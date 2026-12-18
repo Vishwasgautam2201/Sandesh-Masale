@@ -102,6 +102,7 @@ function addToCart(id) {
   updateCart();
 }
 
+
 function updateCart() {
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   document.getElementById("cart-count").textContent = count;
@@ -128,6 +129,7 @@ function updateCart() {
 
   document.getElementById("cart-total").textContent = `Total: ₹${total}`;
 }
+
 
 function changeQty(id, change) {
   const item = cart.find(p => p.id === id);

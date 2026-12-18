@@ -121,6 +121,15 @@
       <button onclick="toggleCart()">✕</button>
     </div>
     <div id="cart-items"></div>
+    <div class="order-form">
+  <h2>Delivery Details</h2>
+  <p>Please enter your details to confirm your order.</p>
+
+  <input type="text" id="customer-name" placeholder="Your Name">
+  <input type="tel" id="customer-phone" placeholder="Mobile Number">
+  <textarea id="customer-address" placeholder="Full Delivery Address"></textarea>
+  <input type="text" id="customer-pincode" placeholder="PIN Code">
+</div>
     <h3 id="cart-total">Total: ₹0</h3>
     <button class="main-btn checkout" onclick="checkout()">
       Order on WhatsApp
