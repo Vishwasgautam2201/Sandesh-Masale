@@ -37,21 +37,22 @@ const products = [
     image: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=500"
   },
   {
-    id: 5,
-    name: "Jeera",
-    price: 90,
-    weight: "200g",
-    category: "Whole",
-   image: "https://holyspices.in/images/Cumin2.jpg"
-  },
+   
+  id: 5,
+  name: "Jeera",
+  price: 90,
+  weight: "200g",
+  category: "Whole",
+  image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500"
+}
   {
-    id: 6,
-    name: "Black Pepper",
-    price: 150,
-    weight: "100g",
-    category: "Whole",
-   imagimage: "https://www.spicesandseasonings.com.au/images/black-pepper.png"
-  }
+  id: 6,
+  name: "Black Pepper",
+  price: 150,
+  weight: "100g",
+  category: "Whole",
+  image: "https://images.unsplash.com/photo-1599909533606-7a9c6c6f4c49?w=500"
+}
 ];
 
 let cart = [];
