@@ -1,7 +1,6 @@
 
 const WHATSAPP_NUMBER = "917417312540";
 const SECOND_WHATSAPP_NUMBER = "917503969797";
-// अपना WhatsApp नंबर country code के साथ डालें।
 
 const products = [
   {
@@ -10,7 +9,7 @@ const products = [
     price: 80,
     weight: "200g",
     category: "Powder",
-   image: "https://cdn.shopify.com/s/files/1/0276/1457/6758/files/Using_Turmeric_Powder_for_Hair_Natural_Growth_Dandruff_Remedies_1_15d82414-20e6-4079-9d4e-346e116624f0.jpg?v=1751367514"
+    image: "https://cdn.shopify.com/s/files/1/0276/1457/6758/files/Using_Turmeric_Powder_for_Hair_Natural_Growth_Dandruff_Remedies_1_15d82414-20e6-4079-9d4e-346e116624f0.jpg?v=1751367514"
   },
   {
     id: 2,
@@ -18,7 +17,7 @@ const products = [
     price: 100,
     weight: "200g",
     category: "Powder",
-   image: "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500"
+    image: "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500"
   },
   {
     id: 3,
@@ -37,22 +36,21 @@ const products = [
     image: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=500"
   },
   {
-   
-  id: 5,
-  name: "Jeera",
-  price: 90,
-  weight: "200g",
-  category: "Whole",
-  image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500"
-}
+    id: 5,
+    name: "Jeera",
+    price: 90,
+    weight: "200g",
+    category: "Whole",
+    image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500"
+  },
   {
-  id: 6,
-  name: "Black Pepper",
-  price: 150,
-  weight: "100g",
-  category: "Whole",
-  image: "https://images.unsplash.com/photo-1599909533606-7a9c6c6f4c49?w=500"
-}
+    id: 6,
+    name: "Black Pepper",
+    price: 150,
+    weight: "100g",
+    category: "Whole",
+   image: "https://images.unsplash.com/photo-1509358271058-acd22cc93898?w=500"
+  }
 ];
 
 let cart = [];
@@ -98,7 +96,6 @@ function addToCart(id) {
 
 function updateCart() {
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-
   document.getElementById("cart-count").textContent = count;
 
   const items = document.getElementById("cart-items");
@@ -121,13 +118,11 @@ function updateCart() {
     (sum, item) => sum + item.price * item.quantity, 0
   );
 
-  document.getElementById("cart-total").textContent =
-    `Total: ₹${total}`;
+  document.getElementById("cart-total").textContent = `Total: ₹${total}`;
 }
 
 function changeQty(id, change) {
   const item = cart.find(p => p.id === id);
-
   if (!item) return;
 
   item.quantity += change;
@@ -149,11 +144,6 @@ function checkout() {
     return;
   }
 
-  if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
-    alert("Please add your correct WhatsApp number in script.js");
-    return;
-  }
-
   let message = "Namaste Sandesh Masale! I want to order:\n\n";
 
   cart.forEach(item => {
@@ -167,9 +157,12 @@ function checkout() {
   message += `\nTotal: ₹${total}`;
   message += "\n\nPlease confirm my order and delivery details.";
 
+  const number = confirm("OK for WhatsApp 7417312540\nCancel for 7503969797")
+    ? WHATSAPP_NUMBER
+    : SECOND_WHATSAPP_NUMBER;
+
   window.open(
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(message),
+    "https://wa.me/" + number + "?text=" + encodeURIComponent(message),
     "_blank"
   );
 }
@@ -177,20 +170,11 @@ function checkout() {
 function contactWhatsApp(event) {
   event.preventDefault();
 
-  if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
-    alert("Please add your WhatsApp number in script.js");
-    return;
-  }
-
-  window.open(
-    "https://wa.me/" + WHATSAPP_NUMBER,
-    "_blank"
-  );
+  window.open("https://wa.me/" + WHATSAPP_NUMBER, "_blank");
 }
 
 document.getElementById("search").addEventListener("input", function() {
   const value = this.value.toLowerCase();
-
   displayProducts(products.filter(p =>
     p.name.toLowerCase().includes(value)
   ));
@@ -198,11 +182,8 @@ document.getElementById("search").addEventListener("input", function() {
 
 document.getElementById("category").addEventListener("change", function() {
   const value = this.value;
-
   displayProducts(
-    value === "All"
-      ? products
-      : products.filter(p => p.category === value)
+    value === "All" ? products : products.filter(p => p.category === value)
   );
 });
 
