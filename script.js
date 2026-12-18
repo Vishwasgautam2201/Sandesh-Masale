@@ -10,7 +10,7 @@ const products = [
     price: 80,
     weight: "200g",
     category: "Powder",
-    image: "https://images.unsplash.com/photo-1615485500704-8e990f9900f4?w=500"
+   image: "https://cdn.shopify.com/s/files/1/0276/1457/6758/files/Using_Turmeric_Powder_for_Hair_Natural_Growth_Dandruff_Remedies_1_15d82414-20e6-4079-9d4e-346e116624f0.jpg?v=1751367514"
   },
   {
     id: 2,
@@ -42,7 +42,7 @@ const products = [
     price: 90,
     weight: "200g",
     category: "Whole",
-    image: "https://images.unsplash.com/photo-1599909533606-7a9c6c6f4c49?w=500"
+   image: "https://holyspices.in/images/Cumin2.jpg"
   },
   {
     id: 6,
@@ -50,7 +50,7 @@ const products = [
     price: 150,
     weight: "100g",
     category: "Whole",
-   image: "https://images.unsplash.com/photo-1599909533606-7a9c6c6f4c49?w=500"
+   imagimage: "https://www.spicesandseasonings.com.au/images/black-pepper.png"
   }
 ];
 
