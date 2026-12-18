@@ -2,6 +2,7 @@
 const WHATSAPP_NUMBER = "917417312540";
 const SECOND_WHATSAPP_NUMBER = "917503969797";
 
+
 const products = [
   {
     id: 1,
@@ -9,6 +10,7 @@ const products = [
     price: 80,
     weight: "200g",
     category: "Powder",
+    description: "Pure turmeric with natural colour and aroma.",
     image: "https://cdn.shopify.com/s/files/1/0276/1457/6758/files/Using_Turmeric_Powder_for_Hair_Natural_Growth_Dandruff_Remedies_1_15d82414-20e6-4079-9d4e-346e116624f0.jpg?v=1751367514"
   },
   {
@@ -17,6 +19,7 @@ const products = [
     price: 100,
     weight: "200g",
     category: "Powder",
+    description: "Spicy flavour with rich colour.",
     image: "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500"
   },
   {
@@ -25,6 +28,7 @@ const products = [
     price: 70,
     weight: "200g",
     category: "Powder",
+    description: "Fresh aroma for everyday cooking.",
     image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500"
   },
   {
@@ -33,6 +37,7 @@ const products = [
     price: 120,
     weight: "100g",
     category: "Special",
+    description: "A perfect blend of authentic Indian spices.",
     image: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=500"
   },
   {
@@ -41,6 +46,7 @@ const products = [
     price: 90,
     weight: "200g",
     category: "Whole",
+    description: "Aromatic cumin seeds for delicious dishes.",
     image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500"
   },
   {
@@ -49,7 +55,8 @@ const products = [
     price: 150,
     weight: "100g",
     category: "Whole",
-   image: "https://images.unsplash.com/photo-1509358271058-acd22cc93898?w=500"
+    description: "Bold flavour and natural spice.",
+    image: "https://images.unsplash.com/photo-1509358271058-acd22cc93898?w=500"
   }
 ];
 
@@ -69,7 +76,8 @@ function displayProducts(list = products) {
            onerror="this.src='https://placehold.co/500x350?text=Sandesh+Masale'">
       <div class="product-info">
         <h3>${product.name}</h3>
-        <p>Pack Size: ${product.weight}</p>
+       <p>${product.description}</p>
+<p>Pack Size: ${product.weight}</p>
         <div class="price">₹${product.price}</div>
         <button class="add-btn" onclick="addToCart(${product.id})">
           Add to Cart +
