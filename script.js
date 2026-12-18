@@ -18,7 +18,7 @@ const products = [
     price: 100,
     weight: "200g",
     category: "Powder",
-    image: "https://images.unsplash.com/photo-1599909533606-7a9c6c6f4c49?w=500"
+   image: "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500"
   },
   {
     id: 3,
@@ -50,7 +50,7 @@ const products = [
     price: 150,
     weight: "100g",
     category: "Whole",
-    image: "https://images.unsplash.com/photo-1599909533606-7a9c6c6f4c49?w=500"
+   image: "https://images.unsplash.com/photo-1599909533606-7a9c6c6f4c49?w=500"
   }
 ];
 
