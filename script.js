@@ -148,13 +148,41 @@ function toggleCart() {
   document.getElementById("cart-panel").classList.toggle("open");
 }
 
+
 function checkout() {
   if (cart.length === 0) {
     alert("Your cart is empty!");
     return;
   }
 
-  let message = "Namaste Sandesh Masale! I want to order:\n\n";
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const address = document.getElementById("customer-address").value.trim();
+  const pincode = document.getElementById("customer-pincode").value.trim();
+
+  if (!name || !phone || !address || !pincode) {
+    alert("Please fill all delivery details!");
+    return;
+  }
+
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    alert("Please enter a valid 10-digit mobile number!");
+    return;
+  }
+
+  if (!/^\d{6}$/.test(pincode)) {
+    alert("Please enter a valid 6-digit PIN Code!");
+    return;
+  }
+
+  let message = `Namaste Sandesh Masale! I want to place an order.
+
+Customer Name: ${name}
+Mobile: ${phone}
+Address: ${address}
+PIN Code: ${pincode}
+
+Order Details:\n\n`;
 
   cart.forEach(item => {
     message += `${item.name} (${item.weight}) x ${item.quantity} = ₹${item.price * item.quantity}\n`;
@@ -165,7 +193,6 @@ function checkout() {
   );
 
   message += `\nTotal: ₹${total}`;
-  message += "\n\nPlease confirm my order and delivery details.";
 
   const number = confirm("OK for WhatsApp 7417312540\nCancel for 7503969797")
     ? WHATSAPP_NUMBER
@@ -176,6 +203,7 @@ function checkout() {
     "_blank"
   );
 }
+
 
 function contactWhatsApp(event) {
   event.preventDefault();
